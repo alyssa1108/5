@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+/* ---------- RESET ---------- */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Georgia, serif;
+  overflow:hidden;
+}
+
+/* ---------- COVER LOGIN PAGE ---------- */
+.cover{
+  position:fixed;
+  inset:0;
+  background:url("bg.jpg") center center / cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* dark overlay */
+.overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(7,25,14,0.45),
+    rgba(0,0,0,0.65)
+  );
+}
+
+/* login box */
+.login-box{
+  position:relative;
+  z-index:2;
+  width:320px;
+  padding:32px;
+  border-radius:22px;
+  background:rgba(0,0,0,0.35);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(212,175,55,0.35);
+  text-align:center;
+}
+
+.login-box h1{
+  color:#d4af37;
+  font-size:28px;
+  font-weight:normal;
+  margin-bottom:18px;
+  letter-spacing:1px;
+}
+
+.login-box p{
+  color:#ffffffd8;
+  font-size:14px;
+  margin-bottom:18px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:30px;
+  border:1px solid rgba(212,175,55,0.55);
+  background:rgba(255,255,255,0.06);
+  color:white;
+  text-align:center;
+  outline:none;
+}
+
+input::placeholder{
+  color:rgba(255,255,255,0.65);
+}
+
+.enter-btn{
+  margin-top:14px;
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:#d4af37;
+  color:#102015;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.enter-btn:hover{
+  transform:scale(1.03);
+}
+
+/* ---------- MAIN PAGE ---------- */
+.page{
+  display:none;
+  min-height:100vh;
+  background:#f7f2eb;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+}
+
+.card{
+  max-width:700px;
+  width:100%;
+  background:white;
+  border-radius:24px;
+  padding:40px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.12);
+}
+
+.card h2{
+  text-align:center;
+  margin-bottom:20px;
+  font-weight:normal;
+  color:#2f2a26;
+}
+
+#letter{
+  white-space:pre-line;
+  line-height:1.8;
+  color:#3a312c;
+  margin-bottom:25px;
+}
+
+/* gallery */
+.gallery{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.gallery img{
+  width:160px;
+  height:160px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.music-btn{
+  margin:22px auto 0;
+  display:block;
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  background:#2f2a26;
+  color:white;
+  cursor:pointer;
+}
+
+#error{
+  margin-top:12px;
+  color:#ffcccc;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------- LOGIN PAGE ---------- -->
+<div class="cover" id="cover">
+  <div class="overlay"></div>
+
+  <div class="login-box">
+    <h1>For You</h1>
+    <p>Enter your details</p>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="enter-btn" onclick="login()">Enter</button>
+
+    <div id="error"></div>
+  </div>
+</div>
+
+<!-- ---------- MAIN PAGE ---------- -->
+<div class="page" id="page">
+  <div class="card">
+    <h2>My Love</h2>
+
+    <div id="letter">
+My love,
+
+I made this little place for you.
+
+Somewhere you can visit and be reminded
+that you are deeply loved,
+thought of often,
+and treasured always.
+
+You are my peace,
+my favourite person,
+and one of the best parts of my life.
+
+Always yours.
+    </div>
+
+    <div class="gallery">
+      <img src="photo01.jpg" alt="">
+      <img src="photo02.jpg" alt="">
+      <img src="photo03.jpg" alt="">
+    </div>
+
+    <button class="music-btn" onclick="toggleMusic()">Play / Pause Music</button>
+  </div>
+</div>
+
+<!-- ---------- AUDIO ---------- -->
+<audio id="song" loop>
+  <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const song = document.getElementById("song");
+
+/* start music immediately when page opens */
+window.addEventListener("load", () => {
+  song.volume = 0.45;
+
+  song.play().catch(() => {
+    // browser may block autoplay until first click
+    document.addEventListener("click", firstPlay, { once:true });
+  });
+});
+
+function firstPlay(){
+  song.play();
+}
+
+function login(){
+  const user = document.getElementById("username").value.trim();
+  const pass = document.getElementById("password").value.trim();
+  const error = document.getElementById("error");
+
+  if(user === "JoashManicum" && pass === "07/10/02"){
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("page").style.display = "flex";
+  }else{
+    error.textContent = "Incorrect details. Try again.";
+  }
+}
+
+function toggleMusic(){
+  if(song.paused){
+    song.play();
+  }else{
+    song.pause();
+  }
+}
+</script>
+
+</body>
+</html>
